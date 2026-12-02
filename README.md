@@ -1,4 +1,63 @@
-# SDM — Sistema de Gestão de Clínica Veterinária
+> 🇺🇸 **English** | 🇧🇷 [Português](#-sobre-o-projeto)
+
+## 🇺🇸 About the project
+
+Veterinary clinic management system built as a university group project (A3 – Distributed and Mobile Systems, IBMR, 2026). It has two independent APIs that communicate over HTTP, plus a React frontend:
+
+- **Clinic API (private):** tutors, animals, RFID microchips, appointments and vaccinations, with JWT authentication.
+- **Government API (simulated):** an independent service with its own database that registers microchipped animals and receives rabies vaccination records.
+
+The clinic API also integrates with ViaCEP, a public Brazilian postal code API.
+
+**Stack:** Python, FastAPI, SQLAlchemy, PostgreSQL, React, Docker Compose, pytest and Postman.
+
+### My contribution
+
+I was responsible for the **simulated government API and the integrations** (team role P4):
+
+- **Government API** ([`api-governo`](api-governo/)): designed and built the independent service and its database ([`db/governo`](db/governo/)), with endpoints to register and update animals, receive rabies vaccinations and look up operations by protocol number.
+- **Idempotency:** each vaccination is sent with a unique key, so retries after a timeout or network failure return the same protocol and never create duplicate records.
+- **Failure simulation:** an admin endpoint switches the service to unavailable, slow or validation-error mode, which made it possible to demonstrate pending records and automatic resending.
+- **ViaCEP integration** ([`viacep.py`](api-clinica/app/services/viacep.py)): automatic address lookup, with handling for nonexistent postal codes, timeouts and service unavailability, plus manual fallback.
+- **Species, breeds and addresses:** CRUD endpoints with logical deletion.
+- **Tests:** 27 automated tests with pytest (20 for the government API and 7 for ViaCEP).
+
+Original team repository: [Projeto-A3-Sistemas/Projeto-A3-Sistemas-IBMR](https://github.com/Projeto-A3-Sistemas/Projeto-A3-Sistemas-IBMR)
+
+---
+
+## 🇧🇷 Sobre o projeto
+
+Sistema de gestão de clínica veterinária desenvolvido como projeto em grupo da faculdade (A3 – Sistemas Distribuídos e Mobile, IBMR, 2026). Ele tem duas APIs independentes que se comunicam por HTTP, além de um frontend em React:
+
+- **API da clínica (privada):** tutores, animais, microchips RFID, consultas e vacinas, com autenticação JWT.
+- **API governamental (simulada):** serviço independente, com banco de dados próprio, que registra animais com microchip e recebe as vacinações antirrábicas.
+
+A API da clínica também se integra ao ViaCEP, API pública de CEP.
+
+**Tecnologias:** Python, FastAPI, SQLAlchemy, PostgreSQL, React, Docker Compose, pytest e Postman.
+
+### Minha contribuição
+
+Fui responsável pela **API governamental simulada e pelas integrações** (papel P4 no grupo):
+
+- **API do governo** ([`api-governo`](api-governo/)): projetei e desenvolvi o serviço independente e o seu banco de dados ([`db/governo`](db/governo/)), com endpoints para cadastrar e atualizar animais, receber vacinações antirrábicas e consultar operações pelo protocolo.
+- **Idempotência:** cada vacinação é enviada com uma chave única, então reenvios após timeout ou falha de rede devolvem o mesmo protocolo e nunca criam registros duplicados.
+- **Simulação de falhas:** um endpoint de administração deixa o serviço indisponível, lento ou recusando dados, o que permitiu demonstrar as pendências e o reenvio automático.
+- **Integração com o ViaCEP** ([`viacep.py`](api-clinica/app/services/viacep.py)): busca automática de endereço, com tratamento de CEP inexistente, timeout e indisponibilidade, e preenchimento manual como alternativa.
+- **Espécies, raças e endereços:** endpoints de CRUD com exclusão lógica.
+- **Testes:** 27 testes automatizados com pytest (20 da API do governo e 7 do ViaCEP).
+
+Repositório original do grupo: [Projeto-A3-Sistemas/Projeto-A3-Sistemas-IBMR](https://github.com/Projeto-A3-Sistemas/Projeto-A3-Sistemas-IBMR)
+
+---
+
+## 📘 Documentação técnica do grupo / Team technical documentation
+
+*A partir daqui segue o README original do projeto, escrito pelo grupo, com instruções de instalação e execução (em português).*
+*From here on is the team's original README, with setup and run instructions (in Portuguese).*
+
+**SDM — Sistema de Gestão de Clínica Veterinária**
 
 Projeto Integrador A3 — Sistemas Distribuídos e Mobile (IBMR). Entrega: 26/11/2026.
 
